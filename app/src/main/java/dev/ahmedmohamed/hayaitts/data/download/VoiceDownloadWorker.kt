@@ -403,7 +403,7 @@ class VoiceDownloadWorker(
                 // Kokoro bundles ship `model.onnx` for the English release and
                 // `kokoro-multi-lang-v1_*.onnx` for multilingual releases.
                 val candidates = listOfNotNull(
-                    voice.modelFileName, "model.onnx",
+                    voice.modelFileName, "model.onnx", "model.int8.onnx",
                     "kokoro-multi-lang-v1_1.onnx", "kokoro-multi-lang-v1_0.onnx",
                     "kokoro-int8-multi-lang-v1_1.onnx", "kokoro-int8-multi-lang-v1_0.onnx",
                     "kokoro-en-v0_19.onnx",
