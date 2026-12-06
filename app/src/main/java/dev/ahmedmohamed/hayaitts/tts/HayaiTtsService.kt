@@ -191,12 +191,6 @@ class HayaiTtsService : TextToSpeechService() {
             return
         }
 
-        if (callback.start(sampleRate, AudioFormat.ENCODING_PCM_16BIT, /* channelCount = */ 1)
-            != TextToSpeech.SUCCESS
-        ) {
-            return
-        }
-
         val output = try {
             runtime.synthesize(
                 voiceId = voice.voiceId,
@@ -217,6 +211,22 @@ class HayaiTtsService : TextToSpeechService() {
 
         if (stopRequested) {
             callback.done()
+            return
+        }
+
+        // Report the start only now that the audio exists. The framework maps
+        // SynthesisCallback.start() to UtteranceProgressListener.onStart, and
+        // clients (reader apps, screen readers) use that to switch from
+        // "preparing" to "playing". Calling it before synthesis made onStart
+        // fire 5-25 s before the first sample on a phone, so clients showed a
+        // pause button during complete silence.
+        if (callback.start(
+                output.sampleRate,
+                AudioFormat.ENCODING_PCM_16BIT,
+                /* channelCount = */ 1,
+            ) != TextToSpeech.SUCCESS
+        ) {
+            callback.error()
             return
         }
 
