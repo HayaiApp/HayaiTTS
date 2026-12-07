@@ -7,6 +7,7 @@ import android.speech.tts.TextToSpeech
 import android.speech.tts.TextToSpeechService
 import android.speech.tts.Voice
 import co.touchlab.kermit.Logger
+import dev.ahmedmohamed.hayaitts.data.playground.PitchResampler
 import dev.ahmedmohamed.hayaitts.data.playground.VoiceTuning
 import dev.ahmedmohamed.hayaitts.data.playground.VoiceTuningRepository
 import dev.ahmedmohamed.hayaitts.data.voices.parseLocale
@@ -191,63 +192,37 @@ class HayaiTtsService : TextToSpeechService() {
             return
         }
 
-        // Pipelined synthesis: split the utterance into sentences and stream
-        // each one as soon as it is generated. The client hears the first
-        // sentence after ~1 s instead of waiting for the whole utterance
-        // (5-25 s with a neural voice on CPU). Playback of sentence N overlaps
-        // with synthesis of sentence N+1, and the one-utterance contract of
-        // the TTS API is preserved, so no client changes are needed.
-        //
-        // `callback.start()` fires with the first sentence's audio, not
-        // before: the framework maps it to UtteranceProgressListener.onStart,
-        // which clients use to switch from "preparing" to "playing".
-        val pieces = splitForStreaming(text)
-        var started = false
-        try {
-            for ((index, piece) in pieces.withIndex()) {
-                if (stopRequested) break
-                val t0 = System.currentTimeMillis()
-                val output = runtime.synthesize(
-                    voiceId = voice.voiceId,
-                    text = piece,
-                    sid = sid,
-                    speed = speed,
-                    pitch = tuning.pitch,
-                    lengthScale = tuning.lengthScale,
-                    noiseScale = tuning.noiseScale,
-                    noiseScaleW = tuning.noiseScaleW,
-                    languageHint = requestLanguageHint,
-                )
-                if (stopRequested) break
-                log.i {
-                    "streamed sentence ${index + 1}/${pieces.size}: " +
-                        "${output.samples.size * 1000L / output.sampleRate}ms audio in " +
-                        "${System.currentTimeMillis() - t0}ms (${piece.length} chars)"
-                }
-                if (!started) {
-                    if (callback.start(
-                            output.sampleRate,
-                            AudioFormat.ENCODING_PCM_16BIT,
-                            /* channelCount = */ 1,
-                        ) != TextToSpeech.SUCCESS
-                    ) {
-                        return
-                    }
-                    started = true
-                }
-                streamPcm(callback, output.samples)
-            }
-        } catch (t: Throwable) {
-            log.e(t) { "sherpa-onnx synthesis failed" }
-            if (!started) {
-                callback.error()
-                return
-            }
-        }
+        // Prefer true streaming: sherpa-onnx hands over audio chunks as they
+        // are generated, so the first sample reaches the framework after the
+        // first chunk instead of after the whole utterance. If the native call
+        // fails before producing audio, fall back to sentence pipelining.
+        val started =
+            streamNatively(
+                runtime = runtime,
+                voiceId = voice.voiceId,
+                text = text,
+                sid = sid,
+                speed = speed,
+                tuning = tuning,
+                languageHint = requestLanguageHint,
+                sampleRate = sampleRate,
+                callback = callback,
+            ) ||
+            streamBySentence(
+                runtime = runtime,
+                voiceId = voice.voiceId,
+                text = text,
+                sid = sid,
+                speed = speed,
+                tuning = tuning,
+                languageHint = requestLanguageHint,
+                sampleRate = sampleRate,
+                callback = callback,
+            )
 
         if (!started) {
-            // Nothing synthesised: still close the utterance so clients do not
-            // wait for an utterance that will never produce audio.
+            // Nothing synthesised: close the utterance so clients do not wait
+            // for audio that will never come.
             if (callback.start(
                     sampleRate,
                     AudioFormat.ENCODING_PCM_16BIT,
@@ -258,8 +233,144 @@ class HayaiTtsService : TextToSpeechService() {
             }
             return
         }
-
         callback.done()
+    }
+
+    /**
+     * Native streaming: sherpa-onnx invokes [ChunkSink] on its own worker
+     * thread, which only enqueues chunks. A dedicated writer thread performs
+     * every [SynthesisCallback] call, because those must not be made from the
+     * native thread.
+     *
+     * @return true when at least one chunk reached the framework.
+     */
+    private fun streamNatively(
+        runtime: SherpaTtsRuntime,
+        voiceId: String,
+        text: String,
+        sid: Int,
+        speed: Float,
+        tuning: VoiceTuning,
+        languageHint: String?,
+        sampleRate: Int,
+        callback: SynthesisCallback,
+    ): Boolean {
+        val queue = java.util.concurrent.LinkedBlockingQueue<FloatArray>(16)
+        val stopped = java.util.concurrent.atomic.AtomicBoolean(false)
+        val writerDone = java.util.concurrent.CountDownLatch(1)
+        var started = false
+
+        val writer = Thread {
+            try {
+                while (true) {
+                    val chunk = queue.take()
+                    if (chunk.isEmpty() || stopRequested) break
+                    if (!started) {
+                        if (callback.start(
+                                sampleRate,
+                                AudioFormat.ENCODING_PCM_16BIT,
+                                /* channelCount = */ 1,
+                            ) != TextToSpeech.SUCCESS
+                        ) {
+                            return@Thread
+                        }
+                        started = true
+                    }
+                    val samples = if (kotlin.math.abs(tuning.pitch - 1f) < 0.001f) {
+                        chunk
+                    } else {
+                        PitchResampler.resample(chunk, tuning.pitch)
+                    }
+                    streamPcm(callback, samples)
+                }
+            } catch (t: Throwable) {
+                log.e(t) { "writer thread failed" }
+            } finally {
+                writerDone.countDown()
+            }
+        }
+        writer.start()
+
+        val sink = ChunkSink(queue, stopped)
+        try {
+            runtime.synthesizeStreamingNative(
+                voiceId = voiceId,
+                text = text,
+                sid = sid,
+                speed = speed,
+                lengthScale = tuning.lengthScale,
+                noiseScale = tuning.noiseScale,
+                noiseScaleW = tuning.noiseScaleW,
+                languageHint = languageHint,
+                sink = sink,
+            )
+        } catch (t: Throwable) {
+            log.e(t) { "native streaming failed: ${t.message}" }
+            stopped.set(true)
+        } finally {
+            queue.put(FloatArray(0))
+            writerDone.await(3, java.util.concurrent.TimeUnit.SECONDS)
+        }
+        log.i { "native streaming finished: ${sink.chunkCount} chunks, started=$started" }
+        return started
+    }
+
+    /**
+     * Sentence pipelining: synthesise sentence by sentence and stream each one
+     * as soon as it exists. Used when native streaming is unavailable.
+     *
+     * @return true when at least one sentence reached the framework.
+     */
+    private fun streamBySentence(
+        runtime: SherpaTtsRuntime,
+        voiceId: String,
+        text: String,
+        sid: Int,
+        speed: Float,
+        tuning: VoiceTuning,
+        languageHint: String?,
+        sampleRate: Int,
+        callback: SynthesisCallback,
+    ): Boolean {
+        var started = false
+        try {
+            for ((index, piece) in splitForStreaming(text).withIndex()) {
+                if (stopRequested) break
+                val t0 = System.currentTimeMillis()
+                val output = runtime.synthesize(
+                    voiceId = voiceId,
+                    text = piece,
+                    sid = sid,
+                    speed = speed,
+                    pitch = tuning.pitch,
+                    lengthScale = tuning.lengthScale,
+                    noiseScale = tuning.noiseScale,
+                    noiseScaleW = tuning.noiseScaleW,
+                    languageHint = languageHint,
+                )
+                if (stopRequested) break
+                log.i {
+                    "streamed sentence ${index + 1}: " +
+                        "${output.samples.size * 1000L / output.sampleRate}ms audio in " +
+                        "${System.currentTimeMillis() - t0}ms (${piece.length} chars)"
+                }
+                if (!started) {
+                    if (callback.start(
+                            output.sampleRate,
+                            AudioFormat.ENCODING_PCM_16BIT,
+                            /* channelCount = */ 1,
+                        ) != TextToSpeech.SUCCESS
+                    ) {
+                        return false
+                    }
+                    started = true
+                }
+                streamPcm(callback, output.samples)
+            }
+        } catch (t: Throwable) {
+            log.e(t) { "sentence pipelining failed: ${t.message}" }
+        }
+        return started
     }
 
     private fun runtimeOrNull(): SherpaTtsRuntime? = runCatching {
