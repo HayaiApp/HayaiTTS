@@ -191,46 +191,74 @@ class HayaiTtsService : TextToSpeechService() {
             return
         }
 
-        val output = try {
-            runtime.synthesize(
-                voiceId = voice.voiceId,
-                text = text,
-                sid = sid,
-                speed = speed,
-                pitch = tuning.pitch,
-                lengthScale = tuning.lengthScale,
-                noiseScale = tuning.noiseScale,
-                noiseScaleW = tuning.noiseScaleW,
-                languageHint = requestLanguageHint,
-            )
+        // Pipelined synthesis: split the utterance into sentences and stream
+        // each one as soon as it is generated. The client hears the first
+        // sentence after ~1 s instead of waiting for the whole utterance
+        // (5-25 s with a neural voice on CPU). Playback of sentence N overlaps
+        // with synthesis of sentence N+1, and the one-utterance contract of
+        // the TTS API is preserved, so no client changes are needed.
+        //
+        // `callback.start()` fires with the first sentence's audio, not
+        // before: the framework maps it to UtteranceProgressListener.onStart,
+        // which clients use to switch from "preparing" to "playing".
+        val pieces = splitForStreaming(text)
+        var started = false
+        try {
+            for ((index, piece) in pieces.withIndex()) {
+                if (stopRequested) break
+                val t0 = System.currentTimeMillis()
+                val output = runtime.synthesize(
+                    voiceId = voice.voiceId,
+                    text = piece,
+                    sid = sid,
+                    speed = speed,
+                    pitch = tuning.pitch,
+                    lengthScale = tuning.lengthScale,
+                    noiseScale = tuning.noiseScale,
+                    noiseScaleW = tuning.noiseScaleW,
+                    languageHint = requestLanguageHint,
+                )
+                if (stopRequested) break
+                log.i {
+                    "streamed sentence ${index + 1}/${pieces.size}: " +
+                        "${output.samples.size * 1000L / output.sampleRate}ms audio in " +
+                        "${System.currentTimeMillis() - t0}ms (${piece.length} chars)"
+                }
+                if (!started) {
+                    if (callback.start(
+                            output.sampleRate,
+                            AudioFormat.ENCODING_PCM_16BIT,
+                            /* channelCount = */ 1,
+                        ) != TextToSpeech.SUCCESS
+                    ) {
+                        return
+                    }
+                    started = true
+                }
+                streamPcm(callback, output.samples)
+            }
         } catch (t: Throwable) {
             log.e(t) { "sherpa-onnx synthesis failed" }
-            callback.error()
+            if (!started) {
+                callback.error()
+                return
+            }
+        }
+
+        if (!started) {
+            // Nothing synthesised: still close the utterance so clients do not
+            // wait for an utterance that will never produce audio.
+            if (callback.start(
+                    sampleRate,
+                    AudioFormat.ENCODING_PCM_16BIT,
+                    /* channelCount = */ 1,
+                ) == TextToSpeech.SUCCESS
+            ) {
+                callback.done()
+            }
             return
         }
 
-        if (stopRequested) {
-            callback.done()
-            return
-        }
-
-        // Report the start only now that the audio exists. The framework maps
-        // SynthesisCallback.start() to UtteranceProgressListener.onStart, and
-        // clients (reader apps, screen readers) use that to switch from
-        // "preparing" to "playing". Calling it before synthesis made onStart
-        // fire 5-25 s before the first sample on a phone, so clients showed a
-        // pause button during complete silence.
-        if (callback.start(
-                output.sampleRate,
-                AudioFormat.ENCODING_PCM_16BIT,
-                /* channelCount = */ 1,
-            ) != TextToSpeech.SUCCESS
-        ) {
-            callback.error()
-            return
-        }
-
-        streamPcm(callback, output.samples)
         callback.done()
     }
 
@@ -289,6 +317,76 @@ class HayaiTtsService : TextToSpeechService() {
             }.getOrDefault(locale)
         } else locale
         return final.toLanguageTag()
+    }
+
+    /**
+     * Splits an utterance into sentence-sized pieces for pipelined synthesis.
+     * Conservative on purpose: initials ("Robert J. Green"), common
+     * abbreviations and decimals do not end a sentence, and over-long
+     * sentences are cut at commas so no single piece blocks playback for long.
+     */
+    private fun splitForStreaming(text: String): List<String> {
+        val maxPiece = 220
+        val abbreviations = setOf(
+            "mr", "mrs", "ms", "dr", "prof", "rev", "sen", "rep", "gov", "gen",
+            "lt", "col", "capt", "sgt", "jr", "sr", "st", "vs", "etc", "approx",
+            "fig", "no", "inc", "ltd", "co", "dept", "univ", "ave", "blvd", "rd",
+            "jan", "feb", "mar", "apr", "jun", "jul", "aug", "sep", "sept", "oct",
+            "nov", "dec", "am", "pm",
+        )
+
+        val pieces = mutableListOf<String>()
+        val current = StringBuilder()
+        var i = 0
+        while (i < text.length) {
+            val c = text[i]
+            current.append(c)
+            if (c != '.' && c != '!' && c != '?' && c != '…') {
+                i++
+                continue
+            }
+            var j = i + 1
+            while (j < text.length && text[j] in ".!?…\"”’)]") {
+                current.append(text[j])
+                j++
+            }
+            val nextIsSpaceOrEnd = j >= text.length || text[j].isWhitespace()
+            val wordBefore = current.toString()
+                .dropLastWhile { it in ".!?…\"”’)]" }
+                .split(' ', '\n', '\t', '\u00a0', '(', '“', '"', '\'')
+                .lastOrNull()
+                ?.lowercase()
+                ?.trim() ?: ""
+            val singleInitial = wordBefore.length == 1 && wordBefore[0].isLetter()
+            val decimal = i > 0 && i + 1 < text.length &&
+                text[i - 1].isDigit() && text[i + 1].isDigit()
+            val realEnd = nextIsSpaceOrEnd && !singleInitial && !decimal &&
+                wordBefore !in abbreviations
+            if (realEnd || current.length >= maxPiece) {
+                pieces.add(current.toString().trim())
+                current.clear()
+            }
+            i = j
+        }
+        if (current.isNotBlank()) pieces.add(current.toString().trim())
+
+        val bounded = mutableListOf<String>()
+        for (piece in pieces) {
+            var rest = piece
+            while (rest.length > maxPiece) {
+                val window = rest.substring(0, maxPiece)
+                val cut = window.lastIndexOfAny(charArrayOf(',', ';', ':', '—'))
+                if (cut < 40) {
+                    bounded.add(rest.substring(0, maxPiece).trim())
+                    rest = rest.substring(maxPiece).trim()
+                } else {
+                    bounded.add(rest.substring(0, cut + 1).trim())
+                    rest = rest.substring(cut + 1).trim()
+                }
+            }
+            if (rest.isNotBlank()) bounded.add(rest)
+        }
+        return bounded.filter { it.isNotBlank() }
     }
 
     /**
