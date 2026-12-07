@@ -3712,7 +3712,7 @@
       "license": "MIT",
       "sampleAudioUrl": "https://github.com/HayaiApp/HayaiTTS-samples/releases/download/samples-2/matcha-icefall-zh-baker.mp3",
       "sampleRateHz": 22050,
-      "sha256": "ae70096b19c6e283ea351a26b8a718ce6427c8bde8c1da22eb46a5478d39a69b",
+      "sha256": "842bb11e81b0b476fd39c98724afc32f3c596f92b7306ddeb42addccb759844d",
       "sourceUrl": "https://github.com/shivammehta25/Matcha-TTS",
       "speakerSamples": [
         {
@@ -3916,23 +3916,23 @@
       "languages": [
         "ar",
         "bg",
-        "hr",
         "cs",
-        "nl",
+        "hr",
         "da",
+        "nl",
         "en-US",
         "et",
-        "fi",
         "fr-FR",
+        "fi",
         "de-DE",
         "el",
         "hi",
         "hu",
-        "it-IT",
         "id",
+        "it-IT",
         "ja-JP",
-        "ko-KR",
         "lv",
+        "ko-KR",
         "lt",
         "pl",
         "pt",
@@ -40606,6 +40606,174 @@
       ],
       "tier": "mid",
       "title": "Marylux"
+    },
+    {
+      "approxSizeMb": 67,
+      "author": "Rhasspy / Mike Hansen",
+      "available": true,
+      "bundleUrl": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-lt_LT-ingute-medium.tar.bz2",
+      "demoUrl": "https://huggingface.co/spaces/k2-fsa/text-to-speech",
+      "family": "piper",
+      "id": "vits-piper-lt_LT-ingute-medium",
+      "languages": [
+        "lt-LT"
+      ],
+      "license": "MIT",
+      "modelFileName": "lt_LT-ingute-medium.onnx",
+      "quality": "medium",
+      "sampleRateHz": 22050,
+      "sha256": "d795a2819905e2122106e0485b0907472fe7967c04f5e91b3ef014081c6d6b1a",
+      "sourceUrl": "https://sitti.vdu.lt/newgenltu-openrail-d-license/",
+      "speakers": [
+        {
+          "gender": "U",
+          "genderConfidence": "unknown",
+          "id": 0,
+          "name": "ingute"
+        }
+      ],
+      "tier": "mid",
+      "title": "Ingute"
+    },
+    {
+      "approxSizeMb": 36,
+      "author": "Rhasspy / Mike Hansen",
+      "available": true,
+      "bundleUrl": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-lt_LT-ingute-medium-fp16.tar.bz2",
+      "demoUrl": "https://huggingface.co/spaces/k2-fsa/text-to-speech",
+      "family": "piper",
+      "id": "vits-piper-lt_LT-ingute-medium-fp16",
+      "languages": [
+        "lt",
+        "lt"
+      ],
+      "license": "MIT",
+      "quality": "medium",
+      "sampleRateHz": 24000,
+      "sha256": "38bd07ffce8640f4e43a057c382c82686d1169e057d1a681ca1a35c7c29b1250",
+      "sourceUrl": "https://sitti.vdu.lt/newgenltu-openrail-d-license/",
+      "speakers": [
+        {
+          "gender": "U",
+          "genderConfidence": "unknown",
+          "id": 0,
+          "name": "ingute"
+        }
+      ],
+      "tier": "mid",
+      "title": "Ingute"
+    },
+    {
+      "approxSizeMb": 21,
+      "author": "Rhasspy / Mike Hansen",
+      "available": true,
+      "bundleUrl": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-lt_LT-ingute-medium-int8.tar.bz2",
+      "demoUrl": "https://huggingface.co/spaces/k2-fsa/text-to-speech",
+      "family": "piper",
+      "id": "vits-piper-lt_LT-ingute-medium-int8",
+      "languages": [
+        "lt",
+        "lt"
+      ],
+      "license": "MIT",
+      "quality": "medium",
+      "sampleRateHz": 24000,
+      "sha256": "7cb7a6fa899a4da360672342a792590652f0e6b2022f23c9e1cac277fa98925e",
+      "sourceUrl": "https://sitti.vdu.lt/newgenltu-openrail-d-license/",
+      "speakers": [
+        {
+          "gender": "U",
+          "genderConfidence": "unknown",
+          "id": 0,
+          "name": "ingute"
+        }
+      ],
+      "tier": "mid",
+      "title": "Ingute"
+    },
+    {
+      "approxSizeMb": 67,
+      "author": "Rhasspy / Mike Hansen",
+      "available": true,
+      "bundleUrl": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-lt_LT-reginute1-medium.tar.bz2",
+      "demoUrl": "https://huggingface.co/spaces/k2-fsa/text-to-speech",
+      "family": "piper",
+      "id": "vits-piper-lt_LT-reginute1-medium",
+      "languages": [
+        "lt-LT"
+      ],
+      "license": "MIT",
+      "modelFileName": "lt_LT-reginute1-medium.onnx",
+      "quality": "medium",
+      "sampleRateHz": 22050,
+      "sha256": "5eeaa0e2832a096cb040ae25a2af5048a72c077cf099ab808e43431f3bc7128b",
+      "sourceUrl": "https://huggingface.co/datasets/meldynamics/liepa-tts",
+      "speakers": [
+        {
+          "gender": "U",
+          "genderConfidence": "unknown",
+          "id": 0,
+          "name": "reginute1"
+        }
+      ],
+      "tier": "mid",
+      "title": "Reginute1"
+    },
+    {
+      "approxSizeMb": 36,
+      "author": "Rhasspy / Mike Hansen",
+      "available": true,
+      "bundleUrl": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-lt_LT-reginute1-medium-fp16.tar.bz2",
+      "demoUrl": "https://huggingface.co/spaces/k2-fsa/text-to-speech",
+      "family": "piper",
+      "id": "vits-piper-lt_LT-reginute1-medium-fp16",
+      "languages": [
+        "lt",
+        "lt"
+      ],
+      "license": "MIT",
+      "quality": "medium",
+      "sampleRateHz": 24000,
+      "sha256": "1dab052cfca53fd537e514229ff003989428051fb8c01b036f00b39b4e703f0e",
+      "sourceUrl": "https://huggingface.co/datasets/meldynamics/liepa-tts",
+      "speakers": [
+        {
+          "gender": "U",
+          "genderConfidence": "unknown",
+          "id": 0,
+          "name": "reginute1"
+        }
+      ],
+      "tier": "mid",
+      "title": "Reginute1"
+    },
+    {
+      "approxSizeMb": 21,
+      "author": "Rhasspy / Mike Hansen",
+      "available": true,
+      "bundleUrl": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-lt_LT-reginute1-medium-int8.tar.bz2",
+      "demoUrl": "https://huggingface.co/spaces/k2-fsa/text-to-speech",
+      "family": "piper",
+      "id": "vits-piper-lt_LT-reginute1-medium-int8",
+      "languages": [
+        "lt",
+        "lt"
+      ],
+      "license": "MIT",
+      "quality": "medium",
+      "sampleRateHz": 24000,
+      "sha256": "cd09fe73c5efae236d9930f484cf25d69fb10170323fd2bc85f719d7e57a5eaf",
+      "sourceUrl": "https://huggingface.co/datasets/meldynamics/liepa-tts",
+      "speakers": [
+        {
+          "gender": "U",
+          "genderConfidence": "unknown",
+          "id": 0,
+          "name": "reginute1"
+        }
+      ],
+      "tier": "mid",
+      "title": "Reginute1"
     },
     {
       "approxSizeMb": 67,
