@@ -1,11 +1,11 @@
 # Voice catalog
 
-*Auto-generated from `catalog/v1/models.json` on 2026-11-30 by `tools/catalog/build_model_list.py` (run from the weekly [catalog-refresh](../.github/workflows/catalog-refresh.yml) workflow). Do not edit by hand — the next refresh will overwrite your changes.*
+*Auto-generated from `catalog/v1/models.json` on 2026-12-07 by `tools/catalog/build_model_list.py` (run from the weekly [catalog-refresh](../.github/workflows/catalog-refresh.yml) workflow). Do not edit by hand — the next refresh will overwrite your changes.*
 
 ## Summary
 
-- **634 voices** across **8 model families**
-- **89 languages** covered
+- **640 voices** across **8 model families**
+- **90 languages** covered
 - Bundle size: 13–635 MB (median 36 MB)
 - **6 voices** support reference-audio cloning
 
@@ -13,7 +13,7 @@
 
 | Family | Voices | Notes |
 |---|---:|---|
-| **piper** | 536 | Compact VITS-based voices from the rhasspy/piper project. 10–60 MB per voice, sub-second on a 2020+ phone, ~70 languages covered. |
+| **piper** | 542 | Compact VITS-based voices from the rhasspy/piper project. 10–60 MB per voice, sub-second on a 2020+ phone, ~70 languages covered. |
 | **kokoro** | 7 | Higher-quality multilingual VITS variant (Kokoro-82M). 80–360 MB per voice; English bundles ship 1–50 speakers in a single model. |
 | **kitten** | 7 | Tiny English-only VITS distillations tuned for low-end phones. <60 MB, fastest synthesis on the catalog. |
 | **matcha** | 5 | Diffusion-based Matcha-TTS voices. Ships a vocoder side-asset alongside the main weights — Browse handles the dual download. |
@@ -22,7 +22,7 @@
 | **pocket** | 2 | Compact voice-cloning model. Same reference-audio API as ZipVoice but with a smaller voice-embedding cache and lighter weights. |
 | **vits** | 71 | _(family blurb pending — add to `FAMILY_BLURB`)_ |
 
-## piper (536)
+## piper (542)
 
 Compact VITS-based voices from the rhasspy/piper project. 10–60 MB per voice, sub-second on a 2020+ phone, ~70 languages covered.
 
@@ -221,6 +221,9 @@ Compact VITS-based voices from the rhasspy/piper project. 10–60 MB per voice, 
 | Imre | hu-HU | 1 | 67 MB | mid | medium | — | MIT |
 | Imre | hu-HU | 1 | 36 MB | mid | medium | — | MIT |
 | Imre | hu-HU | 1 | 21 MB | mid | medium | — | MIT |
+| Ingute | lt-LT | 1 | 67 MB | mid | medium | — | MIT |
+| Ingute | lt-LT | 1 | 36 MB | mid | medium | — | MIT |
+| Ingute | lt-LT | 1 | 21 MB | mid | medium | — | MIT |
 | Irina | ru-RU | 1 | 67 MB | mid | medium | — | MIT |
 | Irina | ru-RU | 1 | 36 MB | mid | medium | — | MIT |
 | Irina | ru-RU | 1 | 21 MB | mid | medium | — | MIT |
@@ -447,6 +450,9 @@ Compact VITS-based voices from the rhasspy/piper project. 10–60 MB per voice, 
 | Raya | kk-KZ | 1 | 13 MB | low | x_low | — | MIT |
 | Rdh | nl-BE | 1 | 67 MB | mid | medium | — | MIT |
 | Rdh | nl-BE | 1 | 26 MB | low | x_low | — | MIT |
+| Reginute1 | lt-LT | 1 | 67 MB | mid | medium | — | MIT |
+| Reginute1 | lt-LT | 1 | 36 MB | mid | medium | — | MIT |
+| Reginute1 | lt-LT | 1 | 21 MB | mid | medium | — | MIT |
 | Reza_ibrahim | en-US | 1 | 67 MB | mid | medium | — | MIT |
 | Reza_ibrahim | en-US | 1 | 36 MB | mid | medium | — | MIT |
 | Reza_ibrahim | en-US | 1 | 21 MB | mid | medium | — | MIT |
