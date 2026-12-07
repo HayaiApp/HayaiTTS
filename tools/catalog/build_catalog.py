@@ -3,8 +3,9 @@
 
 Scrapes https://k2-fsa.github.io/sherpa/onnx/tts/all/, extracts every TTS
 voice's metadata + bundle URL + speaker layout, then takes each bundle's
-sha256 from the upstream release ``checksum.txt`` (stream-hashing, without
-persisting the tarball, only assets missing from that list). Output is a
+sha256 from GitHub's per-asset digest, else the upstream release
+``checksum.txt`` (stream-hashing, without persisting the tarball, only assets
+neither covers). Output is a
 deterministic, alphabetically-sorted JSON file matching the ``VoiceCard``
 Kotlin schema used by HayaiTTS.
 
@@ -14,6 +15,7 @@ code is always 0 unless the upstream index itself is unreachable.
 from __future__ import annotations
 
 import argparse
+import functools
 import hashlib
 import json
 import os
@@ -241,6 +243,7 @@ class RunStats:
     written: int = 0
     skipped: list[tuple[str, str]] = field(default_factory=list)
     total_bytes: int = 0
+    digest_hits: int = 0
     checksum_hits: int = 0
     streamed: int = 0
     started_at: float = field(default_factory=time.time)
@@ -787,14 +790,59 @@ def fetch_release_checksums(url: str) -> dict[str, str]:
     return out
 
 
-def sha256_for(url: str, checksums: dict[str, str], *, label: str,
+@dataclass(frozen=True)
+class AssetInfo:
+    digest: str | None  # GitHub-computed sha256; None for older uploads
+    size: int
+    updated_at: str     # ISO-8601 UTC, compares lexicographically
+
+
+def fetch_asset_index() -> dict[str, AssetInfo]:
+    """``{asset_url: AssetInfo}`` for the tts + vocoder releases, from the
+    GitHub API. FAIL-SOFT: missing entries just fall back to checksum.txt /
+    HEAD / streaming."""
+    out: dict[str, AssetInfo] = {}
+    for tag in ("tts-models", "vocoder-models"):
+        for a in _fetch_release_assets(tag):
+            name = a.get("name")
+            if not name:
+                continue
+            digest = a.get("digest") or ""
+            out[f"{RELEASES}{tag}/{name}"] = AssetInfo(
+                digest=digest.removeprefix("sha256:").lower() or None,
+                size=int(a.get("size") or 0),
+                updated_at=a.get("updated_at") or "",
+            )
+    return out
+
+
+def _checksum_list_is_fresh(url: str, assets: dict[str, AssetInfo]) -> bool:
+    """checksum.txt goes stale when upstream re-uploads an asset without
+    rewriting it (matcha-icefall-zh-baker, 2026-12-07). Trust a list entry
+    only if the asset isn't newer than the list. Unknown timestamps: trust."""
+    asset = assets.get(url)
+    ck = assets.get(url.rsplit("/", 1)[0] + "/checksum.txt")
+    if not asset or not ck or not asset.updated_at or not ck.updated_at:
+        return True
+    return asset.updated_at <= ck.updated_at
+
+
+def sha256_for(url: str, checksums: dict[str, str],
+               assets: dict[str, AssetInfo], *, label: str,
                cache_dir: str | None, cache_key: str,
                stats: RunStats) -> tuple[str | None, int]:
-    """Upstream checksum.txt first; stream (+ cache) only for assets it lacks."""
+    """GitHub asset digest first, then a fresh checksum.txt entry; stream
+    (+ cache) only when neither is available."""
+    info = assets.get(url)
+    if info and info.digest:
+        with stats.lock: stats.digest_hits += 1
+        return info.digest, info.size
     known = checksums.get(url)
-    if known:
+    if known and _checksum_list_is_fresh(url, assets):
         with stats.lock: stats.checksum_hits += 1
-        return known, 0
+        return known, info.size if info else 0
+    if known:
+        log(f"  checksum.txt is older than {label}'s asset; streaming instead")
     with stats.lock: stats.streamed += 1
     return stream_sha256(url, label=label, cache_dir=cache_dir,
                          cache_key=cache_key, stats=stats)
@@ -802,15 +850,19 @@ def sha256_for(url: str, checksums: dict[str, str], *, label: str,
 
 def hash_voice(v: Voice, *, idx: int, total: int, cache_dir: str | None,
                skip_hash: bool, stats: RunStats, checksums: dict[str, str],
+               assets: dict[str, AssetInfo],
                progress_lock: threading.Lock) -> Voice | None:
-    """Per-voice work for the thread pool: HEAD for size, hash bundle, hash
-    vocoder if present. Returns the populated Voice or None on failure."""
-    v.approxSizeMb = head_size_mb(v.bundleUrl)
+    """Per-voice work for the thread pool: size (release API, else HEAD),
+    hash bundle, hash vocoder if present. Returns the populated Voice or None
+    on failure."""
+    info = assets.get(v.bundleUrl)
+    v.approxSizeMb = (max(1, round(info.size / 1_000_000))
+                      if info and info.size else head_size_mb(v.bundleUrl))
     if skip_hash:
         with progress_lock:
             log(f"[{idx}/{total}] {v.id}: {v.approxSizeMb} MB sha256=SKIPPED")
         return v
-    digest, n = sha256_for(v.bundleUrl, checksums, label=v.id,
+    digest, n = sha256_for(v.bundleUrl, checksums, assets, label=v.id,
                            cache_dir=cache_dir, cache_key=v.id, stats=stats)
     if digest is None:
         with stats.lock: stats.skipped.append((v.id, "bundle hash failed"))
@@ -819,7 +871,8 @@ def hash_voice(v: Voice, *, idx: int, total: int, cache_dir: str | None,
     if not v.approxSizeMb and n:
         v.approxSizeMb = max(1, round(n / 1_000_000))
     if v.vocoderUrl:
-        vd, _ = sha256_for(v.vocoderUrl, checksums, label=f"{v.id}#vocoder",
+        vd, _ = sha256_for(v.vocoderUrl, checksums, assets,
+                           label=f"{v.id}#vocoder",
                            cache_dir=cache_dir,
                            # Shared vocoders (vocos-22khz-univ) hash once.
                            cache_key="vocoder__" + v.vocoderUrl.rsplit("/", 1)[-1],
@@ -845,12 +898,14 @@ def _bundle_url_ok(url: str) -> bool:
         return False
 
 
-def _fetch_release_assets() -> list[dict]:
-    """Enumerate the FULL `tts-models` release via the paginated assets
-    endpoint. The embedded asset list on the `/releases/tags/` object is
-    capped by GitHub and silently truncates large releases (it drops at least
-    one bundle today), so we resolve the release id then page through
-    `/releases/<id>/assets`. FAIL-SOFT: returns [] on any error."""
+@functools.lru_cache(maxsize=None)
+def _fetch_release_assets(tag: str = "tts-models") -> list[dict]:
+    """Enumerate the FULL release `tag` via the paginated assets endpoint.
+    The embedded asset list on the `/releases/tags/` object is capped by
+    GitHub and silently truncates large releases (it drops at least one
+    bundle today), so we resolve the release id then page through
+    `/releases/<id>/assets`. Cached per tag; callers must not mutate the
+    result. FAIL-SOFT: returns [] on any error."""
     headers = {"Accept": "application/vnd.github+json",
                "User-Agent": "HayaiTTS-catalog-builder/1"}
     tok = os.environ.get("GITHUB_TOKEN")
@@ -858,7 +913,7 @@ def _fetch_release_assets() -> list[dict]:
         headers["Authorization"] = f"Bearer {tok}"
     try:
         r = requests.get(
-            "https://api.github.com/repos/k2-fsa/sherpa-onnx/releases/tags/tts-models",
+            f"https://api.github.com/repos/k2-fsa/sherpa-onnx/releases/tags/{tag}",
             timeout=30, headers=headers,
         )
         r.raise_for_status()
@@ -1302,9 +1357,13 @@ def build_voices(pages: list[tuple[str, str]], *, limit: int | None,
     summary = ", ".join(f"{c}× {f}" for f, c in sorted(by_fam_total.items()))
     log(f"Catalog composition by family ({len(ordered)} total): {summary}")
 
-    # Hash pass. Upstream checksum.txt covers nearly every asset; only the
-    # rest are streamed. 8 workers is the empirical sweet spot against the
-    # GitHub release CDN (more starts hitting 429).
+    # Hash pass. GitHub's per-asset digest covers newer uploads, upstream
+    # checksum.txt the older ones; only the rest are streamed. 8 workers is
+    # the empirical sweet spot against the GitHub release CDN (more starts
+    # hitting 429).
+    assets = fetch_asset_index()
+    log(f"Release assets indexed: {len(assets)} "
+        f"({sum(1 for a in assets.values() if a.digest)} with digest)")
     checksums: dict[str, str] = {}
     if not skip_hash:
         checksums.update(fetch_release_checksums(TTS_CHECKSUM_URL))
@@ -1316,7 +1375,7 @@ def build_voices(pages: list[tuple[str, str]], *, limit: int | None,
         futures = [
             ex.submit(hash_voice, v, idx=i, total=len(ordered),
                       cache_dir=cache_dir, skip_hash=skip_hash,
-                      stats=stats, checksums=checksums,
+                      stats=stats, checksums=checksums, assets=assets,
                       progress_lock=progress_lock)
             for i, v in enumerate(ordered, 1)
         ]
@@ -1461,6 +1520,7 @@ def main(argv: list[str]) -> int:
     log(f"  voices skipped : {len(stats.skipped)}")
     for sid, reason in stats.skipped:
         log(f"     - {sid}: {reason}")
+    log(f"  sha from API   : {stats.digest_hits}")
     log(f"  sha from list  : {stats.checksum_hits} (streamed {stats.streamed})")
     log(f"  bytes hashed   : {stats.total_bytes:,} "
         f"({stats.total_bytes / 1_000_000_000:.2f} GB)")
