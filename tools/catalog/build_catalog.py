@@ -743,10 +743,33 @@ def head_size_mb(url: str) -> int:
     return 0
 
 
+_stream_locks: dict[str, threading.Lock] = {}
+_stream_results: dict[str, tuple[str, int]] = {}
+_stream_locks_guard = threading.Lock()
+
+
 def stream_sha256(url: str, *, label: str, cache_dir: str | None,
                   cache_key: str, stats: RunStats) -> tuple[str | None, int]:
     """Stream ``url`` through SHA-256 without saving to disk. Resumes from
-    ``cache_dir/<cache_key>.sha256`` when present. Thread-safe."""
+    ``cache_dir/<cache_key>.sha256`` when present. Thread-safe: voices that
+    share a ``cache_key`` (vocos-22khz-univ) wait for one stream instead of
+    racing on the same cache file."""
+    with _stream_locks_guard:
+        key_lock = _stream_locks.setdefault(cache_key, threading.Lock())
+    with key_lock:
+        if cache_key in _stream_results:
+            return _stream_results[cache_key]
+        digest, n = _stream_sha256_uncached(url, label=label,
+                                            cache_dir=cache_dir,
+                                            cache_key=cache_key, stats=stats)
+        if digest is not None:
+            _stream_results[cache_key] = (digest, n)
+        return digest, n
+
+
+def _stream_sha256_uncached(url: str, *, label: str, cache_dir: str | None,
+                            cache_key: str,
+                            stats: RunStats) -> tuple[str | None, int]:
     cache_path = os.path.join(cache_dir, cache_key + ".sha256") if cache_dir else None
     if cache_path and os.path.isfile(cache_path):
         with open(cache_path, "r", encoding="utf-8") as fh:
