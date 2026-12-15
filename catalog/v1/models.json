@@ -6331,7 +6331,7 @@
       "license": "MIT",
       "sampleAudioUrl": "https://github.com/HayaiApp/HayaiTTS-samples/releases/download/samples-2/matcha-icefall-zh-baker.mp3",
       "sampleRateHz": 22050,
-      "sha256": "842bb11e81b0b476fd39c98724afc32f3c596f92b7306ddeb42addccb759844d",
+      "sha256": "ba0a68f1ae4ffbb8f8ee7df808b35fc9ee0cc2d937ef2ae5177c0edb52426e26",
       "sourceUrl": "https://github.com/shivammehta25/Matcha-TTS",
       "speakerSamples": [
         {
@@ -87449,6 +87449,9 @@
           "name": "news_tts"
         }
       ],
+      "tags": [
+        "dataset-license:CC-BY-NC-SA-4.0"
+      ],
       "tier": "mid",
       "title": "News_tts"
     },
@@ -87485,6 +87488,9 @@
           "name": "news_tts"
         }
       ],
+      "tags": [
+        "dataset-license:CC-BY-NC-SA-4.0"
+      ],
       "tier": "mid",
       "title": "News_tts"
     },
@@ -87520,6 +87526,9 @@
           "id": 0,
           "name": "news_tts"
         }
+      ],
+      "tags": [
+        "dataset-license:CC-BY-NC-SA-4.0"
       ],
       "tier": "mid",
       "title": "News_tts"
@@ -89228,7 +89237,7 @@
       "modelFileName": "lt_LT-ingute-medium.onnx",
       "quality": "medium",
       "sampleRateHz": 22050,
-      "sha256": "d795a2819905e2122106e0485b0907472fe7967c04f5e91b3ef014081c6d6b1a",
+      "sha256": "c4caa61656c7575e3aa79ddc0ae4bcfdcf782244b5bb69e453659353004077f5",
       "sourceUrl": "https://sitti.vdu.lt/newgenltu-openrail-d-license/",
       "speakers": [
         {
@@ -89256,7 +89265,7 @@
       "modelFileName": "lt_LT-ingute-medium.onnx",
       "quality": "medium",
       "sampleRateHz": 22050,
-      "sha256": "38bd07ffce8640f4e43a057c382c82686d1169e057d1a681ca1a35c7c29b1250",
+      "sha256": "9f43b157d019596ee730e43c1a471adb44f809e782acaacc09ba3a22459bb758",
       "sourceUrl": "https://sitti.vdu.lt/newgenltu-openrail-d-license/",
       "speakers": [
         {
@@ -89284,7 +89293,7 @@
       "modelFileName": "lt_LT-ingute-medium.onnx",
       "quality": "medium",
       "sampleRateHz": 22050,
-      "sha256": "7cb7a6fa899a4da360672342a792590652f0e6b2022f23c9e1cac277fa98925e",
+      "sha256": "18005f548a35ba886a8c98d33d335626acc7a6a9406d97014310774e181c8813",
       "sourceUrl": "https://sitti.vdu.lt/newgenltu-openrail-d-license/",
       "speakers": [
         {
@@ -89312,7 +89321,7 @@
       "modelFileName": "lt_LT-reginute1-medium.onnx",
       "quality": "medium",
       "sampleRateHz": 22050,
-      "sha256": "5eeaa0e2832a096cb040ae25a2af5048a72c077cf099ab808e43431f3bc7128b",
+      "sha256": "5a3ef97b213b8899a7fe77908ca353c3ecb1fb62a932b7974e949c00c7a23a9e",
       "sourceUrl": "https://huggingface.co/datasets/meldynamics/liepa-tts",
       "speakers": [
         {
@@ -89340,7 +89349,7 @@
       "modelFileName": "lt_LT-reginute1-medium.onnx",
       "quality": "medium",
       "sampleRateHz": 22050,
-      "sha256": "1dab052cfca53fd537e514229ff003989428051fb8c01b036f00b39b4e703f0e",
+      "sha256": "e5654d0fe0267213086652af0616df1a8f2d7de5a9ce0bbf674297080df7759b",
       "sourceUrl": "https://huggingface.co/datasets/meldynamics/liepa-tts",
       "speakers": [
         {
@@ -89368,7 +89377,7 @@
       "modelFileName": "lt_LT-reginute1-medium.onnx",
       "quality": "medium",
       "sampleRateHz": 22050,
-      "sha256": "cd09fe73c5efae236d9930f484cf25d69fb10170323fd2bc85f719d7e57a5eaf",
+      "sha256": "759104883ca36e1c08e1cd83fad8c4dd5692d9ab24ab26ee59148c6fe9d1fd13",
       "sourceUrl": "https://huggingface.co/datasets/meldynamics/liepa-tts",
       "speakers": [
         {
