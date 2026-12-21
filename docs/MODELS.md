@@ -1,10 +1,10 @@
 # Voice catalog
 
-*Auto-generated from `catalog/v1/models.json` on 2026-12-15 by `tools/catalog/build_model_list.py` (run from the weekly [catalog-refresh](../.github/workflows/catalog-refresh.yml) workflow). Do not edit by hand — the next refresh will overwrite your changes.*
+*Auto-generated from `catalog/v1/models.json` on 2026-12-21 by `tools/catalog/build_model_list.py` (run from the weekly [catalog-refresh](../.github/workflows/catalog-refresh.yml) workflow). Do not edit by hand — the next refresh will overwrite your changes.*
 
 ## Summary
 
-- **640 voices** across **8 model families**
+- **637 voices** across **8 model families**
 - **90 languages** covered
 - Bundle size: 13–635 MB (median 36 MB)
 - **6 voices** support reference-audio cloning
@@ -13,7 +13,7 @@
 
 | Family | Voices | Notes |
 |---|---:|---|
-| **piper** | 542 | Compact VITS-based voices from the rhasspy/piper project. 10–60 MB per voice, sub-second on a 2020+ phone, ~70 languages covered. |
+| **piper** | 539 | Compact VITS-based voices from the rhasspy/piper project. 10–60 MB per voice, sub-second on a 2020+ phone, ~70 languages covered. |
 | **kokoro** | 7 | Higher-quality multilingual VITS variant (Kokoro-82M). 80–360 MB per voice; English bundles ship 1–50 speakers in a single model. |
 | **kitten** | 7 | Tiny English-only VITS distillations tuned for low-end phones. <60 MB, fastest synthesis on the catalog. |
 | **matcha** | 5 | Diffusion-based Matcha-TTS voices. Ships a vocoder side-asset alongside the main weights — Browse handles the dual download. |
@@ -22,7 +22,7 @@
 | **pocket** | 2 | Compact voice-cloning model. Same reference-audio API as ZipVoice but with a smaller voice-embedding cache and lighter weights. |
 | **vits** | 71 | _(family blurb pending — add to `FAMILY_BLURB`)_ |
 
-## piper (542)
+## piper (539)
 
 Compact VITS-based voices from the rhasspy/piper project. 10–60 MB per voice, sub-second on a 2020+ phone, ~70 languages covered.
 
@@ -73,9 +73,6 @@ Compact VITS-based voices from the rhasspy/piper project. 10–60 MB per voice, 
 | Artur | sl-SI | 1 | 67 MB | mid | medium | — | MIT |
 | Artur | sl-SI | 1 | 36 MB | mid | medium | — | MIT |
 | Artur | sl-SI | 1 | 21 MB | mid | medium | — | MIT |
-| Bass | pl-PL | 1 | 116 MB | high | high | — | MIT |
-| Bass | pl-PL | 1 | 59 MB | high | high | — | MIT |
-| Bass | pl-PL | 1 | 35 MB | high | high | — | MIT |
 | Berfin_renas | ku-TR | 1 | 80 MB | mid | medium | — | MIT |
 | Berfin_renas | ku-TR | 1 | 42 MB | mid | medium | — | MIT |
 | Berfin_renas | ku-TR | 1 | 24 MB | mid | medium | — | MIT |
@@ -409,9 +406,9 @@ Compact VITS-based voices from the rhasspy/piper project. 10–60 MB per voice, 
 | Piper (4 speakers) | en-GB | 4 | 80 MB | mid | medium | — | MIT |
 | Piper (4 speakers) | en-GB | 4 | 42 MB | mid | medium | — | MIT |
 | Piper (4 speakers) | en-GB | 4 | 23 MB | mid | medium | — | MIT |
-| Piper (6 speakers) | en-GB | 6 | 80 MB | mid | — | — | MIT |
-| Piper (6 speakers) | en-GB | 6 | 42 MB | mid | — | — | MIT |
-| Piper (6 speakers) | en-GB | 6 | 24 MB | mid | — | — | MIT |
+| Piper (6 speakers) | en-GB | 6 | 80 MB | mid | medium | — | MIT |
+| Piper (6 speakers) | en-GB | 6 | 42 MB | mid | medium | — | MIT |
+| Piper (6 speakers) | en-GB | 6 | 24 MB | mid | medium | — | MIT |
 | Piper (6 speakers) | kk-KZ | 6 | 129 MB | high | high | — | MIT |
 | Piper (6 speakers) | kk-KZ | 6 | 65 MB | high | high | — | MIT |
 | Piper (6 speakers) | kk-KZ | 6 | 36 MB | high | high | — | MIT |
@@ -671,7 +668,7 @@ Compact voice-cloning model. Same reference-audio API as ZipVoice but with a sma
 | Speaker_0 | sv | 1 | 67 MB | mid | — | — | Apache-2.0 |
 | Speaker_0 | uk | 1 | 67 MB | mid | — | — | Apache-2.0 |
 | Speaker_0 | en-US | 1 | 32 MB | low | — | — | Apache-2.0 |
-| Speaker_0 | en-US | 1 | 74 MB | mid | — | — | Apache-2.0 |
+| Speaker_0 | en-US | 1 | 73 MB | mid | — | — | Apache-2.0 |
 | Speaker_0 | zh | 1 | 32 MB | mid | — | — | Apache-2.0 |
 | Speaker_0 | en | 1 | 109 MB | mid | — | — | Apache-2.0 |
 | Speaker_0 | en | 1 | 163 MB | mid | — | — | Apache-2.0 |

@@ -6286,7 +6286,7 @@
       ],
       "sampleAudioUrl": "https://github.com/HayaiApp/HayaiTTS-samples/releases/download/samples-3/matcha-icefall-en_US-ljspeech.mp3",
       "sampleRateHz": 22050,
-      "sha256": "cff849fee69d7d3b22e0b0267aa6b863e32d05039a1eca963765a314a73450c0",
+      "sha256": "717def62b56028ff489cbc84c769b177c861467ee79684982901a784d539260c",
       "sourceUrl": "https://github.com/shivammehta25/Matcha-TTS",
       "speakerSamples": [
         {
@@ -6331,7 +6331,7 @@
       "license": "MIT",
       "sampleAudioUrl": "https://github.com/HayaiApp/HayaiTTS-samples/releases/download/samples-2/matcha-icefall-zh-baker.mp3",
       "sampleRateHz": 22050,
-      "sha256": "ba0a68f1ae4ffbb8f8ee7df808b35fc9ee0cc2d937ef2ae5177c0edb52426e26",
+      "sha256": "5708a0b818481bc1b3c00c5a6af60b59f37729ae21465aeeb10384a534414ef3",
       "sourceUrl": "https://github.com/shivammehta25/Matcha-TTS",
       "speakerSamples": [
         {
@@ -9084,7 +9084,7 @@
       ],
       "license": "Apache-2.0",
       "sampleRateHz": 24000,
-      "sha256": "e5ae18c97b566099a2a748f243d4d44ea7cd188acc34e3533a2adc2565c9f845",
+      "sha256": "721dda710cfd0a7158d55676e3f64b020cf7b89731910814afe44871ca547919",
       "speakers": [
         {
           "gender": "U",
@@ -9097,7 +9097,7 @@
       "title": "Speaker_0"
     },
     {
-      "approxSizeMb": 74,
+      "approxSizeMb": 73,
       "available": true,
       "bundleUrl": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-icefall-en_US-ljspeech-medium.tar.bz2",
       "demoUrl": "https://huggingface.co/spaces/k2-fsa/text-to-speech",
@@ -9108,7 +9108,7 @@
       ],
       "license": "Apache-2.0",
       "sampleRateHz": 24000,
-      "sha256": "93efae74fe0c72199c51b11ca7acb20b4966c2dc8b728109910266784f39f720",
+      "sha256": "304cbfc2060b3f1eb9aa1b80602758a7622e8ea6c23d447dcefef08a5624f09e",
       "speakers": [
         {
           "gender": "U",
@@ -15355,6 +15355,7 @@
       "author": "Rhasspy / Mike Hansen",
       "available": true,
       "bundleUrl": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_GB-southern_english_female-medium.tar.bz2",
+      "dataset": "OpenSLR",
       "demoUrl": "https://huggingface.co/spaces/k2-fsa/text-to-speech",
       "family": "piper",
       "id": "vits-piper-en_GB-southern_english_female-medium",
@@ -15363,6 +15364,7 @@
       ],
       "license": "MIT",
       "modelFileName": "en_GB-southern_english_female-medium.onnx",
+      "quality": "medium",
       "sampleAudioUrl": "https://github.com/HayaiApp/HayaiTTS-samples/releases/download/samples-3/vits-piper-en_GB-southern_english_female-medium.mp3",
       "sampleRateHz": 22050,
       "sha256": "cea2dcbe8a8e2a44a4bab6824e10dc38fcd5cf84458e8b3f3e5be1c5fb804512",
@@ -15445,6 +15447,7 @@
       "author": "Rhasspy / Mike Hansen",
       "available": true,
       "bundleUrl": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_GB-southern_english_female-medium-fp16.tar.bz2",
+      "dataset": "OpenSLR",
       "demoUrl": "https://huggingface.co/spaces/k2-fsa/text-to-speech",
       "family": "piper",
       "id": "vits-piper-en_GB-southern_english_female-medium-fp16",
@@ -15453,6 +15456,7 @@
       ],
       "license": "MIT",
       "modelFileName": "en_GB-southern_english_female-medium.onnx",
+      "quality": "medium",
       "sampleAudioUrl": "https://github.com/HayaiApp/HayaiTTS-samples/releases/download/samples-3/vits-piper-en_GB-southern_english_female-medium.mp3",
       "sampleRateHz": 22050,
       "sha256": "14e26d438afe7757fe5cc89a6d206f49096f01070eed25c103e670b4e7f4d95e",
@@ -15535,6 +15539,7 @@
       "author": "Rhasspy / Mike Hansen",
       "available": true,
       "bundleUrl": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_GB-southern_english_female-medium-int8.tar.bz2",
+      "dataset": "OpenSLR",
       "demoUrl": "https://huggingface.co/spaces/k2-fsa/text-to-speech",
       "family": "piper",
       "id": "vits-piper-en_GB-southern_english_female-medium-int8",
@@ -15543,6 +15548,7 @@
       ],
       "license": "MIT",
       "modelFileName": "en_GB-southern_english_female-medium.onnx",
+      "quality": "medium",
       "sampleAudioUrl": "https://github.com/HayaiApp/HayaiTTS-samples/releases/download/samples-3/vits-piper-en_GB-southern_english_female-medium.mp3",
       "sampleRateHz": 22050,
       "sha256": "aad8ee08e22d4867ce5098c7321bf0400231ffce6bad7635e0811cb18d790e1f",
@@ -92077,114 +92083,6 @@
       ],
       "tier": "mid",
       "title": "Talesyntese"
-    },
-    {
-      "approxSizeMb": 116,
-      "author": "Rhasspy / Mike Hansen",
-      "available": true,
-      "bundleUrl": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-pl_PL-bass-high.tar.bz2",
-      "demoUrl": "https://huggingface.co/spaces/k2-fsa/text-to-speech",
-      "family": "piper",
-      "id": "vits-piper-pl_PL-bass-high",
-      "languages": [
-        "pl-PL"
-      ],
-      "license": "MIT",
-      "modelFileName": "pl_PL-bass-high.onnx",
-      "quality": "high",
-      "sampleAudioUrl": "https://github.com/HayaiApp/HayaiTTS-samples/releases/download/samples-3/vits-piper-pl_PL-bass-high.mp3",
-      "sampleRateHz": 22050,
-      "sha256": "6640efabebff64f6ad066fa2b048b091961d63c2f5abf75eaebe81ddeeaea1e6",
-      "sourceUrl": "https://github.com/rhasspy/piper",
-      "speakerSamples": [
-        {
-          "language": "pl-PL",
-          "speakerId": 0,
-          "url": "https://github.com/HayaiApp/HayaiTTS-samples/releases/download/samples-3/vits-piper-pl_PL-bass-high__sid0__pl-PL.mp3"
-        }
-      ],
-      "speakers": [
-        {
-          "gender": "U",
-          "genderConfidence": "unknown",
-          "id": 0,
-          "name": "bass"
-        }
-      ],
-      "tier": "high",
-      "title": "Bass"
-    },
-    {
-      "approxSizeMb": 59,
-      "author": "Rhasspy / Mike Hansen",
-      "available": true,
-      "bundleUrl": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-pl_PL-bass-high-fp16.tar.bz2",
-      "demoUrl": "https://huggingface.co/spaces/k2-fsa/text-to-speech",
-      "family": "piper",
-      "id": "vits-piper-pl_PL-bass-high-fp16",
-      "languages": [
-        "pl-PL"
-      ],
-      "license": "MIT",
-      "modelFileName": "pl_PL-bass-high.onnx",
-      "quality": "high",
-      "sampleAudioUrl": "https://github.com/HayaiApp/HayaiTTS-samples/releases/download/samples-3/vits-piper-pl_PL-bass-high.mp3",
-      "sampleRateHz": 22050,
-      "sha256": "364fc3c2c0455c268fedf6eee574bbff12dbdbe155c54ddfa04d747891d7304f",
-      "sourceUrl": "https://github.com/rhasspy/piper",
-      "speakerSamples": [
-        {
-          "language": "pl-PL",
-          "speakerId": 0,
-          "url": "https://github.com/HayaiApp/HayaiTTS-samples/releases/download/samples-3/vits-piper-pl_PL-bass-high__sid0__pl-PL.mp3"
-        }
-      ],
-      "speakers": [
-        {
-          "gender": "U",
-          "genderConfidence": "unknown",
-          "id": 0,
-          "name": "bass"
-        }
-      ],
-      "tier": "high",
-      "title": "Bass"
-    },
-    {
-      "approxSizeMb": 35,
-      "author": "Rhasspy / Mike Hansen",
-      "available": true,
-      "bundleUrl": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-pl_PL-bass-high-int8.tar.bz2",
-      "demoUrl": "https://huggingface.co/spaces/k2-fsa/text-to-speech",
-      "family": "piper",
-      "id": "vits-piper-pl_PL-bass-high-int8",
-      "languages": [
-        "pl-PL"
-      ],
-      "license": "MIT",
-      "modelFileName": "pl_PL-bass-high.onnx",
-      "quality": "high",
-      "sampleAudioUrl": "https://github.com/HayaiApp/HayaiTTS-samples/releases/download/samples-3/vits-piper-pl_PL-bass-high.mp3",
-      "sampleRateHz": 22050,
-      "sha256": "e6667ea284c15b90e5fd6350b8005a0a4d7c1ce1cc1ce647ee64d2650a57a12f",
-      "sourceUrl": "https://github.com/rhasspy/piper",
-      "speakerSamples": [
-        {
-          "language": "pl-PL",
-          "speakerId": 0,
-          "url": "https://github.com/HayaiApp/HayaiTTS-samples/releases/download/samples-3/vits-piper-pl_PL-bass-high__sid0__pl-PL.mp3"
-        }
-      ],
-      "speakers": [
-        {
-          "gender": "U",
-          "genderConfidence": "unknown",
-          "id": 0,
-          "name": "bass"
-        }
-      ],
-      "tier": "high",
-      "title": "Bass"
     },
     {
       "approxSizeMb": 67,
