@@ -855,8 +855,15 @@ def sha256_for(url: str, checksums: dict[str, str],
                cache_dir: str | None, cache_key: str,
                stats: RunStats) -> tuple[str | None, int]:
     """GitHub asset digest first, then a fresh checksum.txt entry; stream
-    (+ cache) only when neither is available."""
+    (+ cache) only when neither is available. An asset missing from a
+    release we did list is gone upstream: fail it rather than trust
+    checksum.txt, which keeps deleted assets (pl_PL-bass-high, 2026-12)."""
     info = assets.get(url)
+    if info is None:
+        root = url.rsplit("/", 1)[0] + "/"
+        if any(k.startswith(root) for k in assets):
+            err(f"  {label}: not in upstream release (deleted?)")
+            return None, 0
     if info and info.digest:
         with stats.lock: stats.digest_hits += 1
         return info.digest, info.size
