@@ -10,6 +10,7 @@ import dev.ahmedmohamed.hayaitts.domain.model.ModelFamily
 import dev.ahmedmohamed.hayaitts.domain.model.Speaker
 import dev.ahmedmohamed.hayaitts.domain.model.Tier
 import dev.ahmedmohamed.hayaitts.domain.model.VoiceCard
+import dev.ahmedmohamed.hayaitts.domain.model.VoiceTitles
 import dev.ahmedmohamed.hayaitts.domain.repo.VoiceRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -92,8 +93,8 @@ class VoiceRepositoryImpl(
     private fun InstalledVoiceEntity.toDomain(): InstalledVoice = InstalledVoice(
         voiceId = voiceId,
         family = ModelFamily.fromCatalog(family),
-        title = title,
-        languages = if (languages.isEmpty()) emptyList() else languages.split(',').map { it.trim() },
+        title = displayTitle(),
+        languages = languageList(),
         speakers = runCatching {
             catalogJson.decodeFromString(speakerListSerializer, speakersJson)
         }.getOrElse {
@@ -107,6 +108,17 @@ class VoiceRepositoryImpl(
         bundled = false,
         effectiveFamily = effectiveFamily?.let(ModelFamily::fromCatalog),
     )
+
+    private fun InstalledVoiceEntity.languageList(): List<String> =
+        if (languages.isEmpty()) emptyList() else languages.split(',').map { it.trim() }
+
+    /**
+     * Catalog voices installed before titles were cleaned up are stored as
+     * "Speaker_0"; custom imports keep whatever name the user gave them.
+     */
+    private fun InstalledVoiceEntity.displayTitle(): String =
+        if (ModelFamily.fromCatalog(family) == ModelFamily.CUSTOM) title
+        else VoiceTitles.display(voiceId, title, languageList())
 }
 
 /**
