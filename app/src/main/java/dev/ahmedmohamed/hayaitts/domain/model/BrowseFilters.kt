@@ -75,7 +75,7 @@ fun List<VoiceCard>.applyFilters(filters: BrowseFilters): List<VoiceCard> {
             if (!anyKnown) return@filter false
         }
         if (filters.languages.isNotEmpty()) {
-            if (card.languages.none { it in filters.languages }) return@filter false
+            if (!LanguageTags.speaksAny(card.languages, filters.languages)) return@filter false
         }
         if (filters.families.isNotEmpty()) {
             val fam = ModelFamily.fromCatalog(card.family)
