@@ -1,6 +1,6 @@
 # Voice catalog
 
-*Auto-generated from `catalog/v1/models.json` on 2026-12-21 by `tools/catalog/build_model_list.py` (run from the weekly [catalog-refresh](../.github/workflows/catalog-refresh.yml) workflow). Do not edit by hand — the next refresh will overwrite your changes.*
+*Auto-generated from `catalog/v1/models.json` on 2026-12-28 by `tools/catalog/build_model_list.py` (run from the weekly [catalog-refresh](../.github/workflows/catalog-refresh.yml) workflow). Do not edit by hand — the next refresh will overwrite your changes.*
 
 ## Summary
 
@@ -87,8 +87,6 @@ Compact VITS-based voices from the rhasspy/piper project. 10–60 MB per voice, 
 | Cadu | pt, br | 1 | 36 MB | mid | medium | — | MIT |
 | Cadu | pt, br | 1 | 21 MB | mid | medium | — | MIT |
 | Carlfm | es-ES | 1 | 27 MB | low | x_low | — | MIT |
-| Carlfm | es, es | 1 | 17 MB | mid | x_low | — | MIT |
-| Carlfm | es, es | 1 | 13 MB | mid | x_low | — | MIT |
 | Chaowen | zh-CN | 1 | 60 MB | mid | medium | — | MIT |
 | Chaowen | zh, cn | 1 | 29 MB | mid | medium | — | MIT |
 | Chaowen | zh, cn | 1 | 14 MB | mid | medium | — | MIT |
@@ -108,8 +106,6 @@ Compact VITS-based voices from the rhasspy/piper project. 10–60 MB per voice, 
 | Daniela | es, ar | 1 | 59 MB | mid | high | — | MIT |
 | Daniela | es, ar | 1 | 35 MB | mid | high | — | MIT |
 | Danny | en-US | 1 | 67 MB | low | low | — | MIT |
-| Danny | en, us | 1 | 36 MB | mid | low | — | MIT |
-| Danny | en, us | 1 | 21 MB | mid | low | — | MIT |
 | Darkman | pl-PL | 1 | 67 MB | mid | medium | — | MIT |
 | Darkman | pl, pl | 1 | 36 MB | mid | medium | — | MIT |
 | Darkman | pl, pl | 1 | 21 MB | mid | medium | — | MIT |
@@ -151,8 +147,6 @@ Compact VITS-based voices from the rhasspy/piper project. 10–60 MB per voice, 
 | Ganji_adabi | fa, ir | 1 | 36 MB | mid | medium | — | MIT |
 | Ganji_adabi | fa, ir | 1 | 21 MB | mid | medium | — | MIT |
 | Gilles | fr-FR | 1 | 67 MB | low | low | — | MIT |
-| Gilles | fr, fr | 1 | 36 MB | mid | low | — | MIT |
-| Gilles | fr, fr | 1 | 21 MB | mid | low | — | MIT |
 | Glados | de-DE | 1 | 116 MB | high | — | — | MIT |
 | Glados | de-DE | 1 | 67 MB | low | — | — | MIT |
 | Glados | de-DE | 1 | 67 MB | mid | — | — | MIT |
@@ -445,6 +439,8 @@ Compact VITS-based voices from the rhasspy/piper project. 10–60 MB per voice, 
 | Speaker_0 | en, gb | 1 | 23 MB | mid | medium | — | MIT |
 | Speaker_0 | en, us | 1 | 42 MB | mid | medium | — | MIT |
 | Speaker_0 | en, us | 1 | 23 MB | mid | medium | — | MIT |
+| Speaker_0 | en, us | 1 | 36 MB | mid | low | — | MIT |
+| Speaker_0 | en, us | 1 | 21 MB | mid | low | — | MIT |
 | Speaker_0 | en, us | 1 | 67 MB | mid | — | — | MIT |
 | Speaker_0 | en, us | 1 | 58 MB | mid | — | — | MIT |
 | Speaker_0 | en, us | 1 | 35 MB | mid | — | — | MIT |
@@ -457,6 +453,8 @@ Compact VITS-based voices from the rhasspy/piper project. 10–60 MB per voice, 
 | Speaker_0 | en, us | 1 | 36 MB | mid | — | — | MIT |
 | Speaker_0 | en, us | 1 | 21 MB | mid | — | — | MIT |
 | Speaker_0 | es | 1 | 67 MB | mid | — | — | MIT |
+| Speaker_0 | es, es | 1 | 17 MB | mid | x_low | — | MIT |
+| Speaker_0 | es, es | 1 | 13 MB | mid | x_low | — | MIT |
 | Speaker_0 | es, es | 1 | 36 MB | mid | — | — | MIT |
 | Speaker_0 | es, es | 1 | 21 MB | mid | — | — | MIT |
 | Speaker_0 | es, es | 1 | 36 MB | mid | — | — | MIT |
@@ -465,6 +463,8 @@ Compact VITS-based voices from the rhasspy/piper project. 10–60 MB per voice, 
 | Speaker_0 | es, es | 1 | 23 MB | mid | medium | — | MIT |
 | Speaker_0 | fa | 1 | 67 MB | mid | — | — | MIT |
 | Speaker_0 | fa, en | 1 | 67 MB | mid | — | — | MIT |
+| Speaker_0 | fr, fr | 1 | 36 MB | mid | low | — | MIT |
+| Speaker_0 | fr, fr | 1 | 21 MB | mid | low | — | MIT |
 | Speaker_0 | fr, fr | 1 | 36 MB | mid | — | — | MIT |
 | Speaker_0 | fr, fr | 1 | 21 MB | mid | — | — | MIT |
 | Speaker_0 | fr, fr | 1 | 36 MB | mid | — | — | MIT |
