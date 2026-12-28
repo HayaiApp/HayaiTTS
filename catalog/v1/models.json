@@ -1147,7 +1147,7 @@
       ],
       "sampleAudioUrl": "https://github.com/HayaiApp/HayaiTTS-samples/releases/download/samples-3/kokoro-multi-lang-v1_0.mp3",
       "sampleRateHz": 24000,
-      "sha256": "72c347230107ef8a31098ec4d468a605244beef5f1ed00db97efa13518800653",
+      "sha256": "986f8279096a8feeba7debbb229c9d878cb52caed46ad53279b2a0557bf121d7",
       "sourceUrl": "https://huggingface.co/hexgrad/Kokoro-82M",
       "speakerSamples": [
         {
@@ -2031,7 +2031,7 @@
       ],
       "sampleAudioUrl": "https://github.com/HayaiApp/HayaiTTS-samples/releases/download/samples-3/kokoro-multi-lang-v1_1.mp3",
       "sampleRateHz": 24000,
-      "sha256": "259c9c8bc906d6078e4e0570421885dabb68b539c2f970fcbb890a58eeaf3e9c",
+      "sha256": "6ea79a9e7384721688b715d0fd4075a057559ca98e82b17760ead993918c777c",
       "sourceUrl": "https://huggingface.co/hexgrad/Kokoro-82M",
       "speakerSamples": [
         {
@@ -3711,7 +3711,7 @@
       ],
       "sampleAudioUrl": "https://github.com/HayaiApp/HayaiTTS-samples/releases/download/samples-3/kokoro-multi-lang-v1_0.mp3",
       "sampleRateHz": 24000,
-      "sha256": "60703707bc05ccd48d60e1eb723f38b07d6e474795a0b6a588d7220400e0f7a4",
+      "sha256": "554078e536e7f426be00f3bda601307dbc26b3baa3607af962abe61fe167c25c",
       "sourceUrl": "https://huggingface.co/hexgrad/Kokoro-82M",
       "speakerSamples": [
         {
@@ -4602,7 +4602,7 @@
       ],
       "sampleAudioUrl": "https://github.com/HayaiApp/HayaiTTS-samples/releases/download/samples-3/kokoro-multi-lang-v1_1.mp3",
       "sampleRateHz": 24000,
-      "sha256": "b78e1ac42b852e839cceaafbe88f66806bf5860992d1d7b9a3f2ad1198427aed",
+      "sha256": "6875844c082121da6e448dcb1e7f22f579042589e48611907a7d4913e88bed62",
       "sourceUrl": "https://huggingface.co/hexgrad/Kokoro-82M",
       "speakerSamples": [
         {
@@ -9228,7 +9228,7 @@
       ],
       "license": "Apache-2.0",
       "sampleRateHz": 24000,
-      "sha256": "f87bc5752ea3ec34273a2cc0c5086854c18b6b89dfd0534b5248e86a14cedb5d",
+      "sha256": "adba56fceb700e58f024f947b61b1a90532a4bff57f334b9372a8855d194b057",
       "speakers": [
         {
           "gender": "U",
@@ -9253,7 +9253,7 @@
       ],
       "license": "Apache-2.0",
       "sampleRateHz": 24000,
-      "sha256": "e58351ed7149f290a54534538badd4077cdbe6fddc964b24d0bee870415d1514",
+      "sha256": "826530766943389dad1512371db97997f51676922039268178105d79b5db8217",
       "speakers": [
         {
           "gender": "U",
