@@ -716,6 +716,7 @@ class SherpaTtsRuntime private constructor(
         private val MATCHA_VOCODER_CANDIDATES = listOf("vocos-22khz-univ.onnx", "vocos-16khz-univ.onnx", "vocoder.onnx")
         private val KOKORO_MODEL_CANDIDATES = listOf(
             "model.onnx",
+            "model.int8.onnx",
             "kokoro-multi-lang-v1_1.onnx",
             "kokoro-multi-lang-v1_0.onnx",
             "kokoro-int8-multi-lang-v1_1.onnx",
