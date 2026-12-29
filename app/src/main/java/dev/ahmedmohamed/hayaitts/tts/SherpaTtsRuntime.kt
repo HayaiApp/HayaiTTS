@@ -56,6 +56,29 @@ class SherpaTtsRuntime private constructor(
     fun sampleRateOf(voiceId: String, languageHint: String? = null): Int =
         engine(voiceId, 1f, languageHint = languageHint).sampleRate()
 
+    /**
+     * Native streaming variant: sherpa-onnx hands audio chunks to [sink] as they
+     * are generated. The caller is responsible for writing them to the framework
+     * from a thread it owns (see [ChunkSink]).
+     */
+    fun synthesizeStreamingNative(
+        voiceId: String,
+        text: String,
+        sid: Int = 0,
+        speed: Float = 1.0f,
+        lengthScale: Float = 1.0f,
+        noiseScale: Float = 0.667f,
+        noiseScaleW: Float = 0.8f,
+        languageHint: String? = null,
+        sink: (FloatArray) -> Int,
+    ): SynthesisOutput {
+        val tts = engine(voiceId, lengthScale, noiseScale, noiseScaleW, text, languageHint)
+        val nSpeakers = runCatching { tts.numSpeakers() }.getOrDefault(0)
+        val safeSid = if (nSpeakers > 0) sid.coerceIn(0, nSpeakers - 1) else 0
+        val audio = tts.generateWithCallback(text, safeSid, speed, sink)
+        return SynthesisOutput(sampleRate = audio.sampleRate, samples = audio.samples)
+    }
+
     fun synthesize(
         voiceId: String,
         text: String,
@@ -716,6 +739,7 @@ class SherpaTtsRuntime private constructor(
         private val MATCHA_VOCODER_CANDIDATES = listOf("vocos-22khz-univ.onnx", "vocos-16khz-univ.onnx", "vocoder.onnx")
         private val KOKORO_MODEL_CANDIDATES = listOf(
             "model.onnx",
+            "model.int8.onnx",
             "kokoro-multi-lang-v1_1.onnx",
             "kokoro-multi-lang-v1_0.onnx",
             "kokoro-int8-multi-lang-v1_1.onnx",

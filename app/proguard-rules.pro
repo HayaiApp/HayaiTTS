@@ -83,3 +83,21 @@
 -keepclassmembers class kotlinx.coroutines.** {
     volatile <fields>;
 }
+
+# OfflineTtsCallback implementations are invoked from native code. R8 renames
+# or merges Kotlin SAM-converted lambdas, and the JNI lookup for
+#   invoke([F)Ljava/lang/Integer;
+# then fails with a NoSuchMethodError inside the native callback (SIGABRT).
+-keep interface com.k2fsa.sherpa.onnx.OfflineTtsCallback { *; }
+-keep class * implements com.k2fsa.sherpa.onnx.OfflineTtsCallback { *; }
+-keepclassmembers class * implements com.k2fsa.sherpa.onnx.OfflineTtsCallback {
+    java.lang.Integer invoke(float[]);
+}
+# sherpa-onnx looks up the streaming callback by JVM signature
+# invoke([F)Ljava/lang/Integer; — keep both the class and that exact method,
+# otherwise the native code aborts the process (NoSuchMethodError).
+-keep class dev.ahmedmohamed.hayaitts.tts.ChunkSink { *; }
+-keepclassmembers class dev.ahmedmohamed.hayaitts.tts.ChunkSink {
+    java.lang.Integer invoke(float[]);
+    java.lang.Object invoke(java.lang.Object);
+}
